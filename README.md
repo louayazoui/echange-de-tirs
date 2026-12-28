@@ -6,6 +6,8 @@ Tout est parti d'un débat Messi / Ronaldo : combien de buts CR7 aurait mis avec
 
 Exemple : le CR7 de 2014/15 avec les tirs de Messi en 2012/13 est à environ 23 buts. Messi en avait mis 42 (hors penaltys).
 
+L'appli affiche aussi la carte des tirs de chaque joueur, saison par saison.
+
 ## Lancer
 
 ```bash
@@ -27,6 +29,7 @@ Deux problèmes que j'ai dû régler :
 
 - championnat uniquement (pas de Ligue des champions ni de sélection), et pas de Premier League avant 2013/14
 - il manque environ 4 % des matchs entre 2011 et 2014
+- pas de carte des tirs avant 2014/15, je n'ai que la zone et pas la position exacte
 - avant 2014 je n'ai que le nom des joueurs, donc quelques homonymes restent notés "(avant 2014)"
 - l'échange suppose que le tireur aurait eu les mêmes occasions que l'autre
 

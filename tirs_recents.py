@@ -5,7 +5,8 @@ import pandas as pd
 import requests
 
 LIGUES = ["epl", "la-liga", "serie-a", "bundesliga", "ligue-1"]
-COLONNES = ["shot_id", "player_id", "player", "result", "understat_xg", "situation", "shot_type"]
+COLONNES = ["shot_id", "player_id", "player", "result", "understat_xg", "situation", "shot_type",
+            "x", "y"]
 
 tableaux = []
 for ligue in LIGUES:

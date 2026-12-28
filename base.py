@@ -6,7 +6,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 TOTAUX = ("https://raw.githubusercontent.com/vibedatascience/understat_players_aggregated"
-          "/HEAD/understat_players_aggregated_2014_2024.csv")
+          "/HEAD/understat_players_aggregated_2014_td.csv")
 
 def nom_simple(nom):
     nom = html.unescape(str(nom)).lower()
@@ -32,10 +32,12 @@ anciens["type"] = "pied"
 anciens.loc[anciens["bodypart"] == 3, "type"] = "tete"
 anciens.loc[anciens["location"] == 14, "type"] = "penalty"
 anciens["nom"] = anciens["player"].map(nom_simple)
+anciens["club"] = anciens["event_team"]
 
 # --- 2014-2026 : Understat ---
 a = pd.read_csv("tirs.csv")
-b = pd.read_csv("tirs_recents.csv").rename(columns={"understat_xg": "xG", "shot_type": "shotType"})
+b = pd.read_csv("tirs_recents.csv").rename(columns={"understat_xg": "xG", "shot_type": "shotType",
+                                                      "x": "X", "y": "Y"})
 b = b[b["result"] != "OwnGoal"]
 us = pd.concat([a, b], ignore_index=True)
 us["but"] = (us["result"] == "Goal").astype(int)
@@ -48,6 +50,8 @@ us["nom"] = us["player"].map(nom_simple)
 ids = us.groupby("player_id")["nom"].last()
 doubles = ids[ids.duplicated(keep=False)]
 clubs = pd.read_csv(TOTAUX)
+clubs = clubs[clubs["league"] != "RFPL"]
+clubs_saison = clubs.copy()
 clubs["club"] = clubs["team_title"].str.split(",").str[0]
 clubs = clubs.groupby(["id", "club"])["time"].sum().sort_values().reset_index()
 club = clubs.drop_duplicates("id", keep="last").set_index("id")["club"]
@@ -64,8 +68,17 @@ flou = anciens["nom"].isin(doubles) & ~anciens["nom"].isin(lien.index)
 anciens["joueur"] = anciens["nom"].map(lien).fillna(anciens["nom"])
 anciens.loc[flou, "joueur"] += " (avant 2014)"
 
-colonnes = ["joueur", "season", "but", "xG", "type"]
-base = pd.concat([anciens[colonnes], us[colonnes]], ignore_index=True)
+# --- Club de chaque saison ("Chelsea / Fulham" si le joueur a changé en cours de route) ---
+par_saison = clubs_saison.groupby(["id", "year"])["team_title"].agg(
+    lambda x: " / ".join(sorted(set(",".join(x).split(",")))))
+us = us.merge(par_saison.rename("club"), left_on=["player_id", "season"], right_index=True, how="left")
+
+# --- Position en mètres : x depuis la gauche du terrain, y depuis la ligne de but ---
+us["x"] = (1 - us["Y"]) * 68
+us["y"] = (1 - us["X"]) * 105
+
+colonnes = ["joueur", "season", "club", "but", "xG", "type", "x", "y"]
+base = pd.concat([anciens[colonnes[:-2]], us[colonnes]], ignore_index=True)
 base["season"] = base["season"].astype(int)
 base.to_csv("base.csv", index=False)
 print(len(base), "tirs,", base["joueur"].nunique(), "joueurs")
