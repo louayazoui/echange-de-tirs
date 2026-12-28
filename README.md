@@ -1,5 +1,7 @@
 # Échange de tirs
 
+**[Essayer l'appli](https://echange-de-tirs-app-ia6h4x.streamlit.app)**
+
 Tout est parti d'un débat Messi / Ronaldo : combien de buts CR7 aurait mis avec les tirs de Messi ? J'ai fait une petite appli pour répondre, et elle marche avec tous les joueurs des 5 grands championnats.
 
 Exemple : le CR7 de 2014/15 avec les tirs de Messi en 2012/13 est à environ 23 buts. Messi en avait mis 42 (hors penaltys).
