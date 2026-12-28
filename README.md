@@ -1,6 +1,6 @@
 # Échange de tirs
 
-**[Essayer l'appli](https://echange-de-tirs-app-ia6h4x.streamlit.app)**
+**[Essayer l'appli](https://echange-de-tirs.streamlit.app)**
 
 Tout est parti d'un débat Messi / Ronaldo : combien de buts CR7 aurait mis avec les tirs de Messi ? J'ai fait une petite appli pour répondre, et elle marche avec tous les joueurs des 5 grands championnats.
 
