@@ -2,7 +2,7 @@ import pandas as pd
 
 BASE = "https://raw.githubusercontent.com/douglasbc/scraping-understat-dataset/HEAD/datasets"
 LIGUES = ["la_liga", "epl", "serie_a", "bundesliga", "ligue_1"]
-COLONNES = ["player", "season", "situation", "shotType", "result", "X", "Y", "xG"]
+COLONNES = ["player_id", "player", "season", "situation", "shotType", "result", "X", "Y", "xG"]
 
 tableaux = []
 for ligue in LIGUES:
